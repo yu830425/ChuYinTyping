@@ -19,10 +19,14 @@ jobs:
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: "latest-stable"
+          xcode-version: "16.2"
 
-      - name: Show Xcode version
-        run: xcodebuild -version
+      - name: Show Xcode version and destinations
+        run: |
+          xcodebuild -version
+          xcodebuild -showdestinations \
+            -project ChuYinTyping.xcodeproj \
+            -scheme ChuYinTypingApp || true
 
       - name: Build (no signing, simulator)
         run: |
@@ -30,7 +34,7 @@ jobs:
           xcodebuild build \
             -project ChuYinTyping.xcodeproj \
             -scheme ChuYinTypingApp \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
             -derivedDataPath "$PWD/build" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
