@@ -9,98 +9,98 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = AppDelegate.swift;
-			path = ChuYinTypingApp/AppDelegate.swift;
+			path = AppDelegate.swift;
 			sourceTree = "<group>";
 		};
 		2B07AAB8E91EFBFB87659F78 /* SceneDelegate.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = SceneDelegate.swift;
-			path = ChuYinTypingApp/SceneDelegate.swift;
+			path = SceneDelegate.swift;
 			sourceTree = "<group>";
 		};
 		C644E8511B4C3EF6306A432F /* ContentView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = ContentView.swift;
-			path = ChuYinTypingApp/ContentView.swift;
+			path = ContentView.swift;
 			sourceTree = "<group>";
 		};
 		D9F3F6D3DF62F4FDA9C7B3C4 /* Info.plist */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.xml;
 			name = Info.plist;
-			path = ChuYinTypingApp/Info.plist;
+			path = Info.plist;
 			sourceTree = "<group>";
 		};
 		132F375546B4C3C96A220ED7 /* KeyboardViewController.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = KeyboardViewController.swift;
-			path = KeyboardExtension/KeyboardViewController.swift;
+			path = KeyboardViewController.swift;
 			sourceTree = "<group>";
 		};
 		7D9AAC4C67CC43A79ECD20BD /* CandidateBarView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = CandidateBarView.swift;
-			path = KeyboardExtension/CandidateBarView.swift;
+			path = CandidateBarView.swift;
 			sourceTree = "<group>";
 		};
 		F8A4C6631855E3A21FB158CD /* SoftwareKeyboardView.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = SoftwareKeyboardView.swift;
-			path = KeyboardExtension/SoftwareKeyboardView.swift;
+			path = SoftwareKeyboardView.swift;
 			sourceTree = "<group>";
 		};
 		E4F9E7FA7A8E0DA6323EB768 /* Info.plist */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.xml;
 			name = Info.plist;
-			path = KeyboardExtension/Info.plist;
+			path = Info.plist;
 			sourceTree = "<group>";
 		};
 		9184B4758255751EB7AD81CC /* ZhuyinLayout.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = ZhuyinLayout.swift;
-			path = Shared/ZhuyinLayout.swift;
+			path = ZhuyinLayout.swift;
 			sourceTree = "<group>";
 		};
 		36F013B6538A3F49B71B0E91 /* Bopomofo.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = Bopomofo.swift;
-			path = Shared/Bopomofo.swift;
+			path = Bopomofo.swift;
 			sourceTree = "<group>";
 		};
 		03D665A13D538C7271346166 /* DictionaryStore.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = DictionaryStore.swift;
-			path = Shared/DictionaryStore.swift;
+			path = DictionaryStore.swift;
 			sourceTree = "<group>";
 		};
 		F4FC4B5344D525C77C490063 /* Punctuation.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = Punctuation.swift;
-			path = Shared/Punctuation.swift;
+			path = Punctuation.swift;
 			sourceTree = "<group>";
 		};
 		7BD4D37E32D20B35A57E44D0 /* InputEngine.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			name = InputEngine.swift;
-			path = Shared/InputEngine.swift;
+			path = InputEngine.swift;
 			sourceTree = "<group>";
 		};
 		6BB2FBAEB6774E6DD38F9CB6 /* dictionary.tsv */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = data;
 			name = dictionary.tsv;
-			path = Resources/dictionary.tsv;
+			path = dictionary.tsv;
 			sourceTree = "<group>";
 		};
 		63F09B3ADD298F02857D08A4 /* GameController.framework */ = {
