@@ -111,6 +111,11 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        // Note: `textWillChange(_:)` is not an overridable UIInputViewController
+        // method in current SDKs, so composition is reset whenever the
+        // keyboard (re)appears instead of on host text changes.
+        engine.reset()
+        clearMarkedText()
         _ = becomeFirstResponder()
         updateExternalKeyboardState()
         refresh()
@@ -118,12 +123,6 @@ final class KeyboardViewController: UIInputViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        engine.reset()
-        clearMarkedText()
-    }
-
-    override func textWillChange(_ notification: Notification) {
-        super.textWillChange(notification)
         engine.reset()
         clearMarkedText()
     }
