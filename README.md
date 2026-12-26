@@ -1,4 +1,6 @@
-# 初音注音輸入法 ChuYinTyping（iPadOS）
+# 豬排注音輸入法（iPadOS）
+
+> 專案代號與識別字保持 `ChuYinTyping`（Xcode target／Bundle ID／CI 產物名稱），對外顯示名稱為「豬排注音輸入法」。
 
 支援外接鍵盤的繁體中文注音輸入法：操作方式接近**微軟新注音**（打注音、空白鍵選字、Enter 上屏整句、方向鍵回頭重選詞段），詞庫與詞頻參考**小麥輸入法 McBopomofo**（MIT 授權，見 `LICENSES/`）。
 
@@ -20,8 +22,8 @@
 1. 用 Xcode 15+ 開啟 `ChuYinTyping.xcodeproj`。
 2. 選取專案 > 兩個 target（ChuYinTypingApp、ChuYinTypingKeyboard）> Signing & Capabilities，設定你的 Team（Automatic）。如 Bundle ID 衝突，將 `com.chuyintyping.app` 改為你自己的字首，鍵盤的 `com.chuyintyping.app.keyboard` 必須保持「App ID + .keyboard」關係。
 3. 連接 iPad（或開 iPad 模擬器）按 Run；主 App 開啟後依畫面指示加入鍵盤。
-4. iPad 上：設定 > 一般 > 鍵盤 > 鍵盤 > 加入新鍵盤… > 「初音注音」。**不需要開啟「允許完全存取」**。
-5. 在任何文字欄位長按地球鍵選「初音注音」；接上外接鍵盤後可直接盲打，並到設定 > 一般 > 鍵盤 > 硬體鍵盤 把 layout 選成 ABC。
+4. iPad 上：設定 > 一般 > 鍵盤 > 鍵盤 > 加入新鍵盤… > 「豬排注音輸入法」。**不需要開啟「允許完全存取」**。
+5. 在任何文字欄位長按地球鍵選「豬排注音輸入法」；接上外接鍵盤後可直接盲打，並到設定 > 一般 > 鍵盤 > 硬體鍵盤 把 layout 選成 ABC。
 
 > 模擬器測試：Xcode > I/O > Keyboard > Connect Hardware Keyboard，鍵位與實機相同。
 

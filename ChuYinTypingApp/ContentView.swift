@@ -9,10 +9,10 @@ struct ContentView: View {
         NavigationStack {
             Form {
                 Section("試打") {
-                    TextField("在這裡用初音輸入法試打（可接外接鍵盤）", text: $testText, axis: .vertical)
+                    TextField("在這裡用豬排注音輸入法試打（可接外接鍵盤）", text: $testText, axis: .vertical)
                         .focused($testFocused)
                         .submitLabel(.done)
-                    Text("記得先在鍵盤列長按地球鍵（或點地球圖示）選「初音注音」，再開始輸入。外接鍵盤請至「設定 > 一般 > 鍵盤 > 硬體鍵盤」選 ABC（美式）。")
+                    Text("記得先在鍵盤列長按地球鍵（或點地球圖示）選「豬排注音輸入法」，再開始輸入。外接鍵盤請至「設定 > 一般 > 鍵盤 > 硬體鍵盤」選 ABC（美式）。")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -62,7 +62,7 @@ struct ContentView: View {
                     }
                 }
             }
-            .navigationTitle("初音注音輸入法")
+            .navigationTitle("豬排注音輸入法")
             .onAppear { testFocused = true }
         }
     }
@@ -70,8 +70,8 @@ struct ContentView: View {
     private var steps: some View {
         VStack(alignment: .leading, spacing: 8) {
             step(1, "到「設定 > 一般 > 鍵盤 > 鍵盤 > 加入新鍵盤…」")
-            step(2, "選擇「初音注音」（ChuYinTyping）。不需要開啟「允許完全存取」。")
-            step(3, "在任何文字欄位長按地球鍵選「初音注音」，或接上藍牙/USB 外接鍵盤後直接打字（請把硬體鍵盤layout 設為 ABC 美式）。")
+            step(2, "選擇「豬排注音輸入法」（ChuYinTyping）。不需要開啟「允許完全存取」。")
+            step(3, "在任何文字欄位長按地球鍵選「豬排注音輸入法」，或接上藍牙/USB 外接鍵盤後直接打字（請把硬體鍵盤layout 設為 ABC 美式）。")
             step(4, "打注音＋聲調，按空白鍵選字、Enter 上屏整句；按 ↓ 開候選窗用數字鍵選字。")
         }
     }

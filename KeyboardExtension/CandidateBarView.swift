@@ -111,7 +111,7 @@ final class CandidateBarView: UIView {
             previewLabel.text = "密碼欄位"
             previewLabel.textColor = .secondaryLabel
         } else if model.preview.isEmpty {
-            previewLabel.text = model.symbolArmed ? "` （符號）" : (model.englishMode ? "English" : "初音注音")
+            previewLabel.text = model.symbolArmed ? "` （符號）" : (model.englishMode ? "English" : "豬排注音")
             previewLabel.textColor = .secondaryLabel
         } else {
             previewLabel.text = model.preview + (model.symbolArmed ? " `符號" : "")
