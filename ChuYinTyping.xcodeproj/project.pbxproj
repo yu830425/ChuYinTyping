@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		7898321CFA8D3BDD5127A49B /* AppDelegate.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = AppDelegate.swift;
+			path = ChuYinTypingApp/AppDelegate.swift;
+			sourceTree = "<group>";
+		};
+		2B07AAB8E91EFBFB87659F78 /* SceneDelegate.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SceneDelegate.swift;
+			path = ChuYinTypingApp/SceneDelegate.swift;
+			sourceTree = "<group>";
+		};
+		C644E8511B4C3EF6306A432F /* ContentView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ContentView.swift;
+			path = ChuYinTypingApp/ContentView.swift;
+			sourceTree = "<group>";
+		};
+		D9F3F6D3DF62F4FDA9C7B3C4 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = Info.plist;
+			path = ChuYinTypingApp/Info.plist;
+			sourceTree = "<group>";
+		};
+		132F375546B4C3C96A220ED7 /* KeyboardViewController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = KeyboardViewController.swift;
+			path = KeyboardExtension/KeyboardViewController.swift;
+			sourceTree = "<group>";
+		};
+		7D9AAC4C67CC43A79ECD20BD /* CandidateBarView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CandidateBarView.swift;
+			path = KeyboardExtension/CandidateBarView.swift;
+			sourceTree = "<group>";
+		};
+		F8A4C6631855E3A21FB158CD /* SoftwareKeyboardView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = SoftwareKeyboardView.swift;
+			path = KeyboardExtension/SoftwareKeyboardView.swift;
+			sourceTree = "<group>";
+		};
+		E4F9E7FA7A8E0DA6323EB768 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = Info.plist;
+			path = KeyboardExtension/Info.plist;
+			sourceTree = "<group>";
+		};
+		9184B4758255751EB7AD81CC /* ZhuyinLayout.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ZhuyinLayout.swift;
+			path = Shared/ZhuyinLayout.swift;
+			sourceTree = "<group>";
+		};
+		36F013B6538A3F49B71B0E91 /* Bopomofo.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Bopomofo.swift;
+			path = Shared/Bopomofo.swift;
+			sourceTree = "<group>";
+		};
+		03D665A13D538C7271346166 /* DictionaryStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = DictionaryStore.swift;
+			path = Shared/DictionaryStore.swift;
+			sourceTree = "<group>";
+		};
+		F4FC4B5344D525C77C490063 /* Punctuation.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Punctuation.swift;
+			path = Shared/Punctuation.swift;
+			sourceTree = "<group>";
+		};
+		7BD4D37E32D20B35A57E44D0 /* InputEngine.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = InputEngine.swift;
+			path = Shared/InputEngine.swift;
+			sourceTree = "<group>";
+		};
+		6BB2FBAEB6774E6DD38F9CB6 /* dictionary.tsv */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = data;
+			name = dictionary.tsv;
+			path = Resources/dictionary.tsv;
+			sourceTree = "<group>";
+		};
+		63F09B3ADD298F02857D08A4 /* GameController.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = GameController.framework;
+			path = System/Library/Frameworks/GameController.framework;
+			sourceTree = SDKROOT;
+		};
+		830410DC55C0B78698CEE388 /* AppDelegate.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7898321CFA8D3BDD5127A49B /* AppDelegate.swift */;
+		};
+		003CE0931ECF66F0E3069581 /* SceneDelegate.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 2B07AAB8E91EFBFB87659F78 /* SceneDelegate.swift */;
+		};
+		08DA2E00195AE05FB0E8669A /* ContentView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = C644E8511B4C3EF6306A432F /* ContentView.swift */;
+		};
+		57BDA332432214BA5B55B7F1 /* KeyboardViewController.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 132F375546B4C3C96A220ED7 /* KeyboardViewController.swift */;
+		};
+		03CCC90C58D32331A6108BA3 /* CandidateBarView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7D9AAC4C67CC43A79ECD20BD /* CandidateBarView.swift */;
+		};
+		BBA341016F4B97A09921EE86 /* SoftwareKeyboardView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = F8A4C6631855E3A21FB158CD /* SoftwareKeyboardView.swift */;
+		};
+		721EC80CBAE8A93AA030FFAC /* ZhuyinLayout.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 9184B4758255751EB7AD81CC /* ZhuyinLayout.swift */;
+		};
+		E51BE2EF8FC976CABB0296A2 /* Bopomofo.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 36F013B6538A3F49B71B0E91 /* Bopomofo.swift */;
+		};
+		D0A157FC8D17A7E6941D10AA /* DictionaryStore.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 03D665A13D538C7271346166 /* DictionaryStore.swift */;
+		};
+		02E5EA4646560104536D48FF /* Punctuation.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = F4FC4B5344D525C77C490063 /* Punctuation.swift */;
+		};
+		991245D8ED397614532F83BA /* InputEngine.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 7BD4D37E32D20B35A57E44D0 /* InputEngine.swift */;
+		};
+		C705635AC26CEA3A0698E605 /* dictionary.tsv */ = {
+			isa = PBXBuildFile;
+			fileRef = 6BB2FBAEB6774E6DD38F9CB6 /* dictionary.tsv */;
+		};
+		B9922D8FB17C03BF9BDE6DCA /* GameController.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 63F09B3ADD298F02857D08A4 /* GameController.framework */;
+		};
+		ED42B127048BDF92289D13F7 /* ChuYinTyping.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = ChuYinTyping.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9F68562CE8D8A9D2873618C3 /* ChuYinTypingKeyboard.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.app-extension;
+			includeInIndex = 0;
+			path = ChuYinTypingKeyboard.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		2F40373FF36E3913625F544B /* ChuYinTypingKeyboard.appex */ = {
+			isa = PBXBuildFile;
+			fileRef = 9F68562CE8D8A9D2873618C3 /* ChuYinTypingKeyboard.appex */;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		D16186BF228C4D1848C9239A /* ChuYinTypingApp */ = {
+			isa = PBXGroup;
+			children = (
+				7898321CFA8D3BDD5127A49B,
+				2B07AAB8E91EFBFB87659F78,
+				C644E8511B4C3EF6306A432F,
+				D9F3F6D3DF62F4FDA9C7B3C4,
+			);
+			path = ChuYinTypingApp;
+			sourceTree = "<group>";
+		};
+		20FD630E18DA8EB6249E07CB /* KeyboardExtension */ = {
+			isa = PBXGroup;
+			children = (
+				132F375546B4C3C96A220ED7,
+				7D9AAC4C67CC43A79ECD20BD,
+				F8A4C6631855E3A21FB158CD,
+				E4F9E7FA7A8E0DA6323EB768,
+			);
+			path = KeyboardExtension;
+			sourceTree = "<group>";
+		};
+		6F89D7A0F723C550BFAE231E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9184B4758255751EB7AD81CC,
+				36F013B6538A3F49B71B0E91,
+				03D665A13D538C7271346166,
+				F4FC4B5344D525C77C490063,
+				7BD4D37E32D20B35A57E44D0,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6AF7CAA820A07C4A2543A4C0 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6BB2FBAEB6774E6DD38F9CB6,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AB5E5BAD31B670B95F1E9191 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ED42B127048BDF92289D13F7,
+				9F68562CE8D8A9D2873618C3,
+			);
+			sourceTree = "<group>";
+		};
+		DC5FB6FA6A0F889EE67F27C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				830410DC55C0B78698CEE388,
+				003CE0931ECF66F0E3069581,
+				08DA2E00195AE05FB0E8669A,
+			);
+			name = Sources;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A4B76A619AC9CAFFAA4A0207 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			name = Frameworks;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0FBD3D2CE9695938E8CD56BF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			name = Resources;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63CD173C2F3D9AA0C050B844 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57BDA332432214BA5B55B7F1,
+				03CCC90C58D32331A6108BA3,
+				BBA341016F4B97A09921EE86,
+				721EC80CBAE8A93AA030FFAC,
+				E51BE2EF8FC976CABB0296A2,
+				D0A157FC8D17A7E6941D10AA,
+				02E5EA4646560104536D48FF,
+				991245D8ED397614532F83BA,
+			);
+			name = Sources;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A14C05BE23F2658D9A51C142 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9922D8FB17C03BF9BDE6DCA,
+			);
+			name = Frameworks;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07811D357F987C6F2A0A5A18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C705635AC26CEA3A0698E605,
+			);
+			name = Resources;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0008EB35EF29D2496ECB3C7D /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2F40373FF36E3913625F544B /* ChuYinTypingKeyboard.appex */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8111741821D18EB7593BBECD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MARKETING_VERSION = 1.0;
+				SWIFT_VERSION = 5.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+				ONLY_ACTIVE_ARCH = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		DE3E44CD034D1523D740B076 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				MARKETING_VERSION = 1.0;
+				SWIFT_VERSION = 5.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		D44025F96F55A42929FC68B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ChuYinTypingApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.chuyintyping.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5F0CBEBCD657D0B434F9121E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ChuYinTypingApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.chuyintyping.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		762ECDCB2DAEF3B427097B74 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.chuyintyping.app.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		966CAD8D2C5680AEE6E18A04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.chuyintyping.app.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D008C8D72147BEBB3EACF3A0 /* Build configuration list for PBXProject "ChuYinTyping" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8111741821D18EB7593BBECD /* Debug */,
+				DE3E44CD034D1523D740B076 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E160B6D405B263554BBAE807 /* Build configuration list for PBXNativeTarget "ChuYinTypingApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D44025F96F55A42929FC68B3 /* Debug */,
+				5F0CBEBCD657D0B434F9121E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00542F27CFD3CD8D07C916F9 /* Build configuration list for PBXNativeTarget "ChuYinTypingKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				762ECDCB2DAEF3B427097B74 /* Debug */,
+				966CAD8D2C5680AEE6E18A04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		27D15C9CFCEE5B279FF011D4 /* ChuYinTypingKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00542F27CFD3CD8D07C916F9 /* Build configuration list for PBXNativeTarget "ChuYinTypingKeyboard" */;
+			buildPhases = (
+				63CD173C2F3D9AA0C050B844 /* Sources */,
+				A14C05BE23F2658D9A51C142 /* Frameworks */,
+				07811D357F987C6F2A0A5A18 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChuYinTypingKeyboard;
+			productName = ChuYinTypingKeyboard;
+			productReference = 9F68562CE8D8A9D2873618C3 /* ChuYinTypingKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A2C35F3527394B8F6709E47D /* ChuYinTypingApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E160B6D405B263554BBAE807 /* Build configuration list for PBXNativeTarget "ChuYinTypingApp" */;
+			buildPhases = (
+				DC5FB6FA6A0F889EE67F27C3 /* Sources */,
+				A4B76A619AC9CAFFAA4A0207 /* Frameworks */,
+				0FBD3D2CE9695938E8CD56BF /* Resources */,
+				0008EB35EF29D2496ECB3C7D /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DD1E3C3C971901B48EF154F7 /* PBXTargetDependency */,
+			);
+			name = ChuYinTypingApp;
+			productName = ChuYinTyping;
+			productReference = ED42B127048BDF92289D13F7 /* ChuYinTyping.app */;
+			productType = "com.apple.product-type.application";
+		};
+		25BD17FCF05379808BEB467B = {
+			isa = PBXGroup;
+			children = (
+				D16186BF228C4D1848C9239A /* ChuYinTypingApp */,
+				20FD630E18DA8EB6249E07CB /* KeyboardExtension */,
+				6F89D7A0F723C550BFAE231E /* Shared */,
+				6AF7CAA820A07C4A2543A4C0 /* Resources */,
+				AB5E5BAD31B670B95F1E9191 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BD04C71947DBCA40D0CDCCA9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A2C35F3527394B8F6709E47D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					27D15C9CFCEE5B279FF011D4 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = D008C8D72147BEBB3EACF3A0 /* Build configuration list for PBXProject "ChuYinTyping" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hant",
+				Base,
+			);
+			mainGroup = 25BD17FCF05379808BEB467B;
+			productRefGroup = AB5E5BAD31B670B95F1E9191 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A2C35F3527394B8F6709E47D /* ChuYinTypingApp */,
+				27D15C9CFCEE5B279FF011D4 /* ChuYinTypingKeyboard */,
+			);
+		};
+		E7BA691C79CA7FCE070DB2DE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BD04C71947DBCA40D0CDCCA9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 27D15C9CFCEE5B279FF011D4;
+			remoteInfo = ChuYinTypingKeyboard;
+		};
+		DD1E3C3C971901B48EF154F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 27D15C9CFCEE5B279FF011D4 /* ChuYinTypingKeyboard */;
+			targetProxy = E7BA691C79CA7FCE070DB2DE /* PBXContainerItemProxy */;
+		};
+	};
+	rootObject = BD04C71947DBCA40D0CDCCA9 /* Project object */;
+}

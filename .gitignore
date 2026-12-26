@@ -1,0 +1,7 @@
+.mcbopomofo-data/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+*.ipa
