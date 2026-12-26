@@ -122,7 +122,7 @@ final class KeyboardViewController: UIInputViewController {
         clearMarkedText()
     }
 
-    override func textWillChange(_ notification: Notification?) {
+    override func textWillChange(_ notification: Notification) {
         super.textWillChange(notification)
         engine.reset()
         clearMarkedText()
