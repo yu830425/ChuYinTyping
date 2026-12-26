@@ -25,6 +25,8 @@
 
 > 模擬器測試：Xcode > I/O > Keyboard > Connect Hardware Keyboard，鍵位與實機相同。
 
+**GitHub Actions（免 Mac 驗證編譯）**：push 到 `main` 會觸發 `.github/workflows/build.yml`（macos-15、Xcode 16.2、`generic/platform=iOS` 未簽名建置，GitHub runner 無預裝模擬器執行環境故不用模擬器目的地）。建置成功後，run 頁面下方 Artifacts 會提供 `ChuYinTyping-unsigned-app`（未簽名 `.app`，含鍵盤 appex），僅供檢視/驗證，**不能直接安裝到實機**；要裝到 iPad 請在 Mac 以你的 Team 簽名建置（步驟同上）。
+
 ## 操作對照（微軟新注音風格）
 
 | 按鍵 | 行為 |
@@ -78,4 +80,4 @@ python3 Tools/build_dictionary.py
 - 只有大千排列；倚天26、許氏、IBM 等排列可在 `Shared/ZhuyinLayout.swift` 增加對照。
 - 學習詞頻存於鍵盤擴充本機，不與主 App 共用（未啟用 App Group／完全存取）；需跨裝置同步或 App 內管理學習詞彙時要另開 App Group 並改 `RequestsOpenAccess`。
 - 部分第三方 App 不理會 marked text 預覽，此時以鍵盤候選列的組字區為準，上屏結果相同。
-- 尚未在真機驗證：開發機為 Windows 無 Xcode，詞庫查找與音節切分已以同邏輯的 Python 對照腳本驗證（我→我、中文→中文、台灣→台灣、輸入法→輸入法），Swift 需在 Mac/Xcode 首次建置時確認。
+- 編譯已驗證、真機未驗證：GitHub Actions（macOS runner，Xcode 16.2）可完整建置 App＋鍵盤擴充並產出未簽名 `.app`；尚未在真實 iPad/外接鍵盤上實測觸感與各 App 的 marked text 相容性，首次上機前請依「建置」章節以你的 Team 簽名安裝測試。詞庫查找與音節切分另有 Python 對照驗證（我→我、中文→中文、台灣→台灣、輸入法→輸入法）。
