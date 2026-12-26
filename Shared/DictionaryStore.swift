@@ -61,7 +61,7 @@ final class DictionaryStore {
     }
 
     func hasEntries(forSyllables syllables: [String]) -> Bool {
-        !byReading[key(for: syllables)]?.isEmpty ?? false
+        byReading[key(for: syllables)]?.isEmpty == false
     }
 
     /// Candidates for an exact syllable sequence, best first.
