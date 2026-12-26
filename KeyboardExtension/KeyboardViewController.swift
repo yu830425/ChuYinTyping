@@ -130,7 +130,7 @@ final class KeyboardViewController: UIInputViewController {
     // MARK: - External keyboard detection
 
     private func updateExternalKeyboardState() {
-        let connected = GCKeyboard.coalesced?.connectedKeyboards.isEmpty == false
+        let connected = GCKeyboard.coalesced != nil
         guard connected != externalKeyboardConnected else { return }
         externalKeyboardConnected = connected
         softwareKeyboard.isHidden = connected
@@ -187,7 +187,15 @@ final class KeyboardViewController: UIInputViewController {
     private func handlePress(_ press: UIPress) -> Bool {
         guard let key = press.key else { return false }
         let flags = key.modifierFlags
-        let code = Int(key.keyCode)
+        let code = Int(key.keyCode.rawValue)
+        // A hardware key event proves a physical keyboard is present, even
+        // if GCKeyboard polling has not noticed it yet.
+        if !externalKeyboardConnected {
+            externalKeyboardConnected = true
+            softwareKeyboard.isHidden = true
+            heightConstraint?.constant = 52
+            view.setNeedsLayout()
+        }
 
         // Shift+Space / Ctrl+Space: toggle Chinese / English (like MSIME).
         if code == hidSpace, flags.contains(.shift) || flags.contains(.control) {
@@ -342,7 +350,7 @@ final class KeyboardViewController: UIInputViewController {
 
     private func syncMarkedText() {
         let proxy = textDocumentProxy
-        if proxy.isSecureTextEntry {
+        if proxy.isSecureTextEntry == true {
             clearMarkedText()
             return
         }
@@ -359,7 +367,7 @@ final class KeyboardViewController: UIInputViewController {
     }
 
     private func refresh() {
-        let secure = textDocumentProxy.isSecureTextEntry
+        let secure = textDocumentProxy.isSecureTextEntry == true
         var model = CandidateBarModel()
         model.preview = secure ? "" : engine.barPreviewText
         model.englishMode = engine.mode == .english
