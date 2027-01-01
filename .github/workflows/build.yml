@@ -63,9 +63,17 @@ jobs:
           path: build.log
           if-no-files-found: ignore
 
-      - name: Upload unsigned app
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Debug-iphoneos/ChuYinTyping.app Payload/
+          zip -qry ChuYinTyping-unsigned.ipa Payload
+          rm -rf Payload
+          unzip -l ChuYinTyping-unsigned.ipa | grep -q 'Payload/ChuYinTyping.app/Info.plist'
+
+      - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: ChuYinTyping-unsigned-app
-          path: build/Build/Products/Debug-iphoneos/ChuYinTyping.app
+          name: ChuYinTyping-unsigned-ipa
+          path: ChuYinTyping-unsigned.ipa
           if-no-files-found: error
