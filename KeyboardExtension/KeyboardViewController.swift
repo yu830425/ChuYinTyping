@@ -22,6 +22,7 @@ final class KeyboardViewController: UIInputViewController {
 
     private var externalKeyboardConnected = false
     private var keyboardPollTimer: Timer?
+    private var bareShiftTracker = BareShiftTracker()
     private var lastSpecialHandled: [Int: Date] = [:]
     private var deleteRepeatTimer: Timer?
     private var resetArmTimer: Timer?
@@ -34,6 +35,8 @@ final class KeyboardViewController: UIInputViewController {
     private let hidBackspace = 42
     private let hidTab = 43
     private let hidSpace = 44
+    private let hidLeftShift = 225
+    private let hidRightShift = 229
     private let hidRight = 79
     private let hidLeft = 80
     private let hidDown = 81
@@ -116,7 +119,9 @@ final class KeyboardViewController: UIInputViewController {
         // keyboard (re)appears instead of on host text changes.
         engine.reset()
         clearMarkedText()
+        bareShiftTracker.reset()
         _ = becomeFirstResponder()
+        installHardwareShiftTracking()
         updateExternalKeyboardState()
         refresh()
     }
@@ -125,6 +130,10 @@ final class KeyboardViewController: UIInputViewController {
         super.viewWillDisappear(animated)
         engine.reset()
         clearMarkedText()
+        // A Shift still held when the keyboard goes away must not toggle
+        // on its later release.
+        bareShiftTracker.reset()
+        GCKeyboard.coalesced?.keyChangedHandler = nil
     }
 
     // MARK: - External keyboard detection
@@ -136,6 +145,50 @@ final class KeyboardViewController: UIInputViewController {
         softwareKeyboard.isHidden = connected
         heightConstraint?.constant = connected ? 52 : 52 + 252
         view.setNeedsLayout()
+        if connected { installHardwareShiftTracking() }
+    }
+
+    /// Bare-Shift mode toggling needs the Shift key's own down/up events.
+    /// `UIPressesEvent` may not deliver a modifier-only press, while
+    /// `GCKeyboard` reports every key (including Shift itself). Install
+    /// that handler too; both sources feed the same `BareShiftTracker`,
+    /// whose set-based down/up handling makes duplicate delivery from
+    /// the two paths toggle exactly once.
+    private func installHardwareShiftTracking() {
+        guard let keyboard = GCKeyboard.coalesced else { return }
+        keyboard.keyChangedHandler = { [weak self] _, key, isPressed in
+            guard let self else { return }
+            if Thread.isMainThread {
+                self.handleKeyDownUpForShiftTracking(key: key, isPressed: isPressed)
+            } else {
+                DispatchQueue.main.async { [weak self] in
+                    self?.handleKeyDownUpForShiftTracking(key: key, isPressed: isPressed)
+                }
+            }
+        }
+    }
+
+    private func handleKeyDownUpForShiftTracking(key: GCKey, isPressed: Bool) {
+        // Compare raw values and map onto the canonical HID codes used by
+        // the UIPress path, so both sources drive the same tracker entries.
+        let gcCode = Int(key.keyCode.rawValue)
+        if gcCode == Int(GCKeyCode.leftShift.rawValue) {
+            handleShiftKeyDownUp(code: hidLeftShift, isPressed: isPressed)
+        } else if gcCode == Int(GCKeyCode.rightShift.rawValue) {
+            handleShiftKeyDownUp(code: hidRightShift, isPressed: isPressed)
+        } else if isPressed {
+            bareShiftTracker.otherKeyDown(gcCode)
+        } else {
+            bareShiftTracker.otherKeyUp(gcCode)
+        }
+    }
+
+    private func handleShiftKeyDownUp(code: Int, isPressed: Bool) {
+        if isPressed {
+            bareShiftTracker.shiftDown(code)
+        } else if bareShiftTracker.shiftUp(code) {
+            toggleMode()
+        }
     }
 
     // MARK: - Hardware keyboard events
@@ -147,6 +200,29 @@ final class KeyboardViewController: UIInputViewController {
         super.pressesBegan(presses, with: event)
     }
 
+    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        // A bare Shift toggles here, on release, if no other key was
+        // pressed while it was held. Releases already handled via
+        // GCKeyboard are no-ops in the tracker, so this never toggles twice.
+        var consumedShift = false
+        for press in presses {
+            guard let key = press.key else { continue }
+            let code = Int(key.keyCode.rawValue)
+            if code == hidLeftShift || code == hidRightShift {
+                handleShiftKeyDownUp(code: code, isPressed: false)
+                consumedShift = true
+            } else {
+                bareShiftTracker.otherKeyUp(code)
+            }
+        }
+        if !consumedShift { super.pressesEnded(presses, with: event) }
+    }
+
+    override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        bareShiftTracker.reset()
+        super.pressesCancelled(presses, with: event)
+    }
+
     override var keyCommands: [UIKeyCommand]? {
         [
             UIKeyCommand(input: "\u{F702}", modifierFlags: [], action: #selector(arrowCommand(_:))),
@@ -154,7 +230,6 @@ final class KeyboardViewController: UIInputViewController {
             UIKeyCommand(input: "\u{F700}", modifierFlags: [], action: #selector(arrowCommand(_:))),
             UIKeyCommand(input: "\u{F701}", modifierFlags: [], action: #selector(arrowCommand(_:))),
             UIKeyCommand(input: "\u{1B}", modifierFlags: [], action: #selector(arrowCommand(_:))),
-            UIKeyCommand(input: " ", modifierFlags: .control, action: #selector(arrowCommand(_:))),
         ]
     }
 
@@ -167,7 +242,6 @@ final class KeyboardViewController: UIInputViewController {
         case "\u{F700}": if claimSpecial(hidUp) { engine.handleArrowUp() }
         case "\u{F701}": if claimSpecial(hidDown) { engine.handleArrowDown() }
         case "\u{1B}": if claimSpecial(hidEscape) { apply(engine.handleEscape()); return }
-        case " ": if claimSpecial(999) { toggleMode() }; return
         default: return
         }
         refresh()
@@ -197,11 +271,18 @@ final class KeyboardViewController: UIInputViewController {
             view.setNeedsLayout()
         }
 
-        // Shift+Space / Ctrl+Space: toggle Chinese / English (like MSIME).
-        if code == hidSpace, flags.contains(.shift) || flags.contains(.control) {
-            if claimSpecial(999) { toggleMode() }
+        // Bare Shift alone toggles Chinese / English, on key *release*
+        // (see BareShiftTracker). The Shift press itself does nothing yet;
+        // consuming it here keeps a tapped Shift from reaching the host app.
+        if code == hidLeftShift || code == hidRightShift {
+            bareShiftTracker.shiftDown(code)
             return true
         }
+        // Any other key pressed while Shift is down makes this a Shift
+        // *combination* (Shift+letter, Shift+Space, Shift+Tab, ...), which
+        // must never toggle the mode — it keeps its normal function below.
+        // This also cancels when Ctrl/Cmd joins afterwards.
+        bareShiftTracker.otherKeyDown(code)
         // Leave system/host shortcuts (Cmd+Space, Ctrl+..., Cmd+Tab...) alone.
         if flags.contains(.control) || flags.contains(.command) {
             return false
@@ -260,7 +341,11 @@ final class KeyboardViewController: UIInputViewController {
         }
         if engine.mode == .english {
             if engine.isComposing { apply(engine.handleToggleMode()) }
-            textDocumentProxy.insertText(chars)
+            // Shift combinations are ordinary typing here (capitals,
+            // shifted symbols), never a mode toggle: honour the shifted
+            // character instead of the modifier-stripped one.
+            let text = flags.contains(.shift) && !key.characters.isEmpty ? key.characters : chars
+            textDocumentProxy.insertText(text)
             syncMarkedText()
             return true
         }
@@ -400,5 +485,58 @@ final class KeyboardViewController: UIInputViewController {
             }
         }
         refresh()
+    }
+}
+
+/// Detects a "bare Shift" tap — Shift pressed and released with no other
+/// key pressed in between — which is the Chinese/English mode toggle.
+///
+/// Toggling happens only in `shiftUp`, never on the way down, and any
+/// other key going down while Shift is held (or already being held when
+/// Shift goes down) cancels the candidate. So Shift combinations such as
+/// Shift+letter (capitals), Shift+Space, Shift+Tab, Shift+digits or
+/// Shift+arrows can never accidentally flip the mode, in either direction.
+///
+/// Events may arrive from both `GCKeyboard` and `UIPressesEvent`, and a
+/// held key may auto-repeat its down event: all of that is idempotent
+/// here (set membership), so a single tap still toggles exactly once.
+private struct BareShiftTracker {
+    private var downShiftCodes: Set<Int> = []
+    private var heldOtherCodes: Set<Int> = []
+    private var cancelled = false
+
+    mutating func shiftDown(_ code: Int) {
+        guard !downShiftCodes.contains(code) else { return }
+        if downShiftCodes.isEmpty {
+            // Fresh candidate; poisoned if another key is already held
+            // (e.g. letter held first, then Shift joined in).
+            cancelled = !heldOtherCodes.isEmpty
+        }
+        downShiftCodes.insert(code)
+    }
+
+    /// Returns true exactly once, when the last held Shift is released
+    /// and nothing else was pressed in between.
+    mutating func shiftUp(_ code: Int) -> Bool {
+        guard downShiftCodes.contains(code) else { return false }
+        downShiftCodes.remove(code)
+        guard downShiftCodes.isEmpty else { return false }
+        defer { cancelled = false }
+        return !cancelled
+    }
+
+    mutating func otherKeyDown(_ code: Int) {
+        heldOtherCodes.insert(code)
+        if !downShiftCodes.isEmpty { cancelled = true }
+    }
+
+    mutating func otherKeyUp(_ code: Int) {
+        heldOtherCodes.remove(code)
+    }
+
+    mutating func reset() {
+        downShiftCodes.removeAll()
+        heldOtherCodes.removeAll()
+        cancelled = false
     }
 }

@@ -30,7 +30,7 @@ struct ContentView: View {
                     LabeledContent("↑ / ↓", value: "候選窗內移動")
                     LabeledContent("Esc", value: "關候選窗 / 取消組字")
                     LabeledContent("Backspace", value: "刪注音→刪音節→回復上一詞段")
-                    LabeledContent("Shift/Ctrl+Space", value: "中文 / 英文切換")
+                    LabeledContent("Shift（單按、放開時切換）", value: "中文 / 英文切換（Shift+其他鍵不切換）")
                     LabeledContent("` + 鍵", value: "全形標點符號（`+, = ，）")
                 }
 

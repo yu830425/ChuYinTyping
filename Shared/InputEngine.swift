@@ -21,7 +21,9 @@ enum EngineAction {
 /// * Backspace removes characters, then syllables, then un-commits the
 ///   last segment; in an empty composition it deletes in the host app.
 /// * `` ` `` arms symbol mode: the next key inserts full-width punctuation.
-/// * Shift+Space / Ctrl+Space toggles English mode.
+/// * A bare Shift tap (down + up, no other key in between) toggles
+///   English mode; Shift+any other key never toggles (see
+///   `BareShiftTracker` in the keyboard extension).
 final class InputEngine {
     enum Mode { case zhuyin, english }
 
