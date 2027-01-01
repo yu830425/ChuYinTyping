@@ -133,7 +133,7 @@ final class KeyboardViewController: UIInputViewController {
         // A Shift still held when the keyboard goes away must not toggle
         // on its later release.
         bareShiftTracker.reset()
-        GCKeyboard.coalesced?.keyChangedHandler = nil
+        GCKeyboard.coalesced?.keyboardInput?.keyChangedHandler = nil
     }
 
     // MARK: - External keyboard detection
@@ -155,23 +155,23 @@ final class KeyboardViewController: UIInputViewController {
     /// whose set-based down/up handling makes duplicate delivery from
     /// the two paths toggle exactly once.
     private func installHardwareShiftTracking() {
-        guard let keyboard = GCKeyboard.coalesced else { return }
-        keyboard.keyChangedHandler = { [weak self] _, key, isPressed in
+        guard let keyboard = GCKeyboard.coalesced?.keyboardInput else { return }
+        keyboard.keyChangedHandler = { [weak self] _, _, keyCode, isPressed in
             guard let self else { return }
             if Thread.isMainThread {
-                self.handleKeyDownUpForShiftTracking(key: key, isPressed: isPressed)
+                self.handleKeyDownUpForShiftTracking(keyCode: keyCode, isPressed: isPressed)
             } else {
                 DispatchQueue.main.async { [weak self] in
-                    self?.handleKeyDownUpForShiftTracking(key: key, isPressed: isPressed)
+                    self?.handleKeyDownUpForShiftTracking(keyCode: keyCode, isPressed: isPressed)
                 }
             }
         }
     }
 
-    private func handleKeyDownUpForShiftTracking(key: GCKey, isPressed: Bool) {
+    private func handleKeyDownUpForShiftTracking(keyCode: GCKeyCode, isPressed: Bool) {
         // Compare raw values and map onto the canonical HID codes used by
         // the UIPress path, so both sources drive the same tracker entries.
-        let gcCode = Int(key.keyCode.rawValue)
+        let gcCode = Int(keyCode.rawValue)
         if gcCode == Int(GCKeyCode.leftShift.rawValue) {
             handleShiftKeyDownUp(code: hidLeftShift, isPressed: isPressed)
         } else if gcCode == Int(GCKeyCode.rightShift.rawValue) {
