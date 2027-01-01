@@ -26,6 +26,12 @@
 			path = ContentView.swift;
 			sourceTree = "<group>";
 		};
+		A1B2C3D4E5F60718293A4B5C /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
 		D9F3F6D3DF62F4FDA9C7B3C4 /* Info.plist */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = text.plist.xml;
@@ -122,6 +128,10 @@
 			isa = PBXBuildFile;
 			fileRef = C644E8511B4C3EF6306A432F /* ContentView.swift */;
 		};
+		A1B2C3D4E5F60718293A4B5D /* Assets.xcassets in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = A1B2C3D4E5F60718293A4B5C /* Assets.xcassets */;
+		};
 		57BDA332432214BA5B55B7F1 /* KeyboardViewController.swift */ = {
 			isa = PBXBuildFile;
 			fileRef = 132F375546B4C3C96A220ED7 /* KeyboardViewController.swift */;
@@ -191,6 +201,7 @@
 				7898321CFA8D3BDD5127A49B,
 				2B07AAB8E91EFBFB87659F78,
 				C644E8511B4C3EF6306A432F,
+				A1B2C3D4E5F60718293A4B5C,
 				D9F3F6D3DF62F4FDA9C7B3C4,
 			);
 			path = ChuYinTypingApp;
@@ -259,7 +270,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-
+				A1B2C3D4E5F60718293A4B5D /* Assets.xcassets in Resources */,
 			);
 			name = Resources;
 			runOnlyForDeploymentPostprocessing = 0;
@@ -353,6 +364,7 @@
 		D44025F96F55A42929FC68B3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ChuYinTypingApp/Info.plist;
@@ -369,6 +381,7 @@
 		5F0CBEBCD657D0B434F9121E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = ChuYinTypingApp/Info.plist;
