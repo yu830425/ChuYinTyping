@@ -57,7 +57,7 @@ final class KeyboardViewController: UIInputViewController {
         rootStack.addArrangedSubview(softwareKeyboard)
         candidateBar.heightAnchor.constraint(equalToConstant: 52).isActive = true
         view.addSubview(rootStack)
-        heightConstraint = rootStack.heightAnchor.constraint(equalToConstant: 52 + 252)
+        heightConstraint = rootStack.heightAnchor.constraint(equalToConstant: 52 + 272)
         NSLayoutConstraint.activate([
             rootStack.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             rootStack.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -96,6 +96,14 @@ final class KeyboardViewController: UIInputViewController {
         softwareKeyboard.onGlobe = { [weak self] in self?.advanceToNextInputMode() }
         softwareKeyboard.onDeleteDown = { [weak self] in self?.startDeleteRepeat() }
         softwareKeyboard.onDeleteUp = { [weak self] in self?.stopDeleteRepeat() }
+        softwareKeyboard.onTab = { [weak self] in
+            guard let self, self.engine.isComposing else { return }
+            self.engine.openCandidates()
+            self.refresh()
+        }
+        softwareKeyboard.onDismiss = { [weak self] in
+            self?.handleDismissKey()
+        }
 
         // Load the (5.9 MB) frequency dictionary off the main thread.
         store.loadIfNeeded { [weak self] in self?.refresh() }
@@ -143,7 +151,7 @@ final class KeyboardViewController: UIInputViewController {
         guard connected != externalKeyboardConnected else { return }
         externalKeyboardConnected = connected
         softwareKeyboard.isHidden = connected
-        heightConstraint?.constant = connected ? 52 : 52 + 252
+        heightConstraint?.constant = connected ? 52 : 52 + 272
         view.setNeedsLayout()
         if connected { installHardwareShiftTracking() }
     }
@@ -469,6 +477,15 @@ final class KeyboardViewController: UIInputViewController {
         }
         candidateBar.refresh(model)
         softwareKeyboard.setEnglishMode(engine.mode == .english)
+    }
+
+    /// Bottom-right dismiss key (native ⌄): first commits any composition
+    /// so nothing is lost, then asks the system to hide the keyboard.
+    private func handleDismissKey() {
+        if engine.isComposing {
+            apply(.commit(engine.commitAll()))
+        }
+        super.dismissKeyboard()
     }
 
     private func handleResetLearn() {
