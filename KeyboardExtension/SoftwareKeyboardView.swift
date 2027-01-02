@@ -11,6 +11,9 @@ import UIKit
 /// ⇧ | A S D F G H J K L ; | ⇧
 /// ⇧ | Z X C V B N M , . / | ⇧
 /// 🌐 | .?123 | 候選↓ | Space | ⌫ | ⌄
+///
+/// The ⇧ keys toggle Chinese/English on release (bare-Shift), matching
+/// the hardware keyboard. Symbol mode stays on the .?123 key.
 /// ```
 final class SoftwareKeyboardView: UIView {
     var onKey: ((Character) -> Void)?
@@ -118,7 +121,7 @@ final class SoftwareKeyboardView: UIView {
             weights: [1.6] + Array(repeating: 1.0, count: Self.qRow.count) + [1.6]
         ))
 
-        // Row 3: Shift | A…; | Shift  (Shift arms full-width symbol mode)
+        // Row 3: Shift | A…; | Shift  (bare-Shift toggles Chinese/English)
         root.addArrangedSubview(makeRow(
             buttons: [makeShiftButton()] + Self.aRow.map { makeZhuyinButton($0) } + [makeShiftButton()],
             weights: [1.6] + Array(repeating: 1.0, count: Self.aRow.count) + [1.6]
@@ -222,10 +225,10 @@ final class SoftwareKeyboardView: UIView {
     }
 
     private func makeShiftButton() -> UIButton {
-        let button = makeSpecialButton(title: "⇧", accessibility: "全形符號 (Shift)")
-        button.tag = 96
-        keyByTag[96] = "`"
-        button.addTarget(self, action: #selector(keyTapped(_:)), for: .touchUpInside)
+        // Bare-Shift toggles Chinese/English on *release*, exactly like
+        // the hardware keyboard (see BareShiftTracker in the controller).
+        let button = makeSpecialButton(title: "⇧", accessibility: "中英文切換 (Shift)")
+        button.addTarget(self, action: #selector(shiftUpTapped), for: .touchUpInside)
         return button
     }
 
@@ -283,6 +286,7 @@ final class SoftwareKeyboardView: UIView {
     @objc private func deleteDown() { onDeleteDown?() }
     @objc private func deleteUp() { onDeleteUp?() }
     @objc private func modeTapped() { onModeToggle?() }
+    @objc private func shiftUpTapped() { onModeToggle?() }
     @objc private func globeTapped() { onGlobe?() }
     @objc private func tabTapped() { onTab?() }
     @objc private func dismissTapped() { onDismiss?() }
